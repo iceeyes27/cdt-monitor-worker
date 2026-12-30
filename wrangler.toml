@@ -2,6 +2,7 @@ name = "cdt-monitor-worker"
 main = "src/index.ts"
 compatibility_date = "2026-08-01"
 compatibility_flags = ["nodejs_compat"]
+preview_urls = false
 
 # 静态面板 (原版 template.html + vue + echarts)
 [assets]
@@ -11,10 +12,11 @@ html_handling = "none"
 not_found_handling = "single-page-application"
 run_worker_first = true
 
-# D1 数据库 — 不写 database_id 时 wrangler 自动创建/复用同名数据库（auto-provision）
+# D1 database (pinned by database_id)
 [[d1_databases]]
 binding = "DB"
 database_name = "cdt_monitor"
+database_id = "f62b999a-b023-4aea-91a9-a2cdd118f06a"
 
 # 每分钟触发监控（对应原版 cron * * * * *）
 [triggers]
