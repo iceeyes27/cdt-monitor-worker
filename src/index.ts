@@ -9,7 +9,7 @@ import { Notifier } from './notify';
 interface Env {
   DB: any;
   ASSETS?: any;
-  SESSION_SECRET?: string;
+  SESSION_SECRET: string;
 }
 
 const COOKIE_NAME = 'cdt_admin';
@@ -82,7 +82,7 @@ export default {
     }
 
     // 仅保留 ?action= 路由（兼容原版前端模板）
-    const auth = new Auth(store, env.SESSION_SECRET || 'cdt-monitor-default-secret');
+    if (!env.SESSION_SECRET) return json({ error: 'SESSION_SECRET not configured' }, 500);    const auth = new Auth(store, env.SESSION_SECRET);
 
     try {
       // ---- 公开接口 ----
